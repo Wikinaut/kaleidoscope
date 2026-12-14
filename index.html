@@ -15,6 +15,13 @@ aside{background:var(--panel);border:1px solid var(--line);border-radius:12px;pa
 .status{color:var(--muted);font-size:12px}.keys{display:grid;grid-template-columns:38px 1fr;gap:5px 9px;font-size:12px;color:var(--muted)}kbd{display:inline-block;text-align:center;padding:2px 5px;background:#10161e;border:1px solid #3a4655;border-radius:4px;color:#edf2f7;font:11px ui-monospace,monospace}
 hr{width:100%;border:0;border-top:1px solid var(--line);margin:0}.hint{font-size:12px;color:var(--muted)}
 @media(max-width:900px){main{grid-template-columns:1fr;padding:12px}aside{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}header{padding:14px}}
+
+/* Kompakte Touch-Steuerung */
+.touch-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.touch-controls button{min-width:0;min-height:42px;padding:7px 3px;font-size:13px;font-weight:600;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.touch-controls button:active{background:#185c55;border-color:var(--accent)}
+.control-caption{font-size:11px;color:var(--muted);margin:0 0 7px}
+@media(max-width:600px){header{padding:10px 12px}h1{font-size:17px}main{padding:8px;gap:9px}aside{padding:10px;gap:10px}aside .keys-help{display:none}.touch-controls{gap:5px}.touch-controls button{min-height:40px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -26,7 +33,21 @@ hr{width:100%;border:0;border-top:1px solid var(--line);margin:0}.hint{font-size
     <hr>
     <section><h2>Animation</h2><div class="button-row"><button id="pause" class="primary">Rotation anhalten</button><button id="reset">Zurücksetzen</button></div><p class="hint">Mausbewegung verändert den Bildausschnitt. Klicke ins Bild, damit die Tastatursteuerung aktiv ist.</p></section>
     <hr>
-    <section><h2>Tastatursteuerung</h2><div class="keys">
+    <section>
+      <h2>Touch-Steuerung</h2>
+      <p class="control-caption">Antippen wie die entsprechenden Tastaturkürzel.</p>
+      <div class="touch-controls" aria-label="Touch-Steuerung">
+        <button type="button" data-key="1" title="Rotation 1 ein/aus">↻ 1</button><button type="button" data-key="2" title="Rotation 2 ein/aus">↻ 2</button><button type="button" data-key="3" title="Rotation 3 ein/aus">↻ 3</button><button type="button" data-key="4" title="Spiegelung ein/aus">Spiegel</button>
+        <button type="button" data-key="-" title="Weniger Segmente">Seg −</button><button type="button" data-key="+" title="Mehr Segmente">Seg +</button><button type="button" data-key="ArrowDown" title="Herauszoomen">Zoom −</button><button type="button" data-key="ArrowUp" title="Hineinzoomen">Zoom +</button>
+        <button type="button" data-key="q" title="Rotation 1 schneller">1 Tempo +</button><button type="button" data-key="w" title="Rotation 1 langsamer">1 Tempo −</button><button type="button" data-key="a" title="Rotation 2 schneller">2 Tempo +</button><button type="button" data-key="s" title="Rotation 2 langsamer">2 Tempo −</button>
+        <button type="button" data-key="y" title="Rotation 3 schneller">3 Tempo +</button><button type="button" data-key="x" title="Rotation 3 langsamer">3 Tempo −</button><button type="button" data-key="e" title="Tempo Rotation 1 auf null">1 Stopp</button><button type="button" data-key="d" title="Tempo Rotation 2 auf null">2 Stopp</button>
+        <button type="button" data-key="c" title="Tempo Rotation 3 auf null">3 Stopp</button><button type="button" data-key="ArrowLeft" title="Manuell links drehen">← Drehen</button><button type="button" data-key="ArrowRight" title="Manuell rechts drehen">Drehen →</button><button type="button" data-key="0" title="Spiralversatz zurücksetzen">Spirale 0</button>
+        <button type="button" data-key="m" title="Spiralversatz verringern">Spirale −</button><button type="button" data-key="n" title="Spiralversatz erhöhen">Spirale +</button><button type="button" data-key="5" title="Scherung 1 erhöhen">Scher 1 +</button><button type="button" data-key="6" title="Scherung 1 verringern">Scher 1 −</button>
+        <button type="button" data-key="7" title="Scherung 2 erhöhen">Scher 2 +</button><button type="button" data-key="8" title="Scherung 2 verringern">Scher 2 −</button>
+      </div>
+    </section>
+    <hr>
+    <section class="keys-help"><h2>Tastatursteuerung</h2><div class="keys">
       <kbd>1</kbd><span>Rotation 1 ein/aus</span><kbd>2</kbd><span>Rotation 2 ein/aus</span><kbd>3</kbd><span>Rotation 3 ein/aus</span><kbd>4</kbd><span>Spiegelung ein/aus</span>
       <kbd>+ / −</kbd><span>Mehr / weniger Segmente</span><kbd>Q / W</kbd><span>Geschwindigkeit Rotation 1</span><kbd>A / S</kbd><span>Geschwindigkeit Rotation 2</span><kbd>Y / X</kbd><span>Geschwindigkeit Rotation 3</span>
       <kbd>E / D / C</kbd><span>Geschwindigkeit jeweiliger Rotation auf null</span><kbd>↑ / ↓</kbd><span>Zoom hinein / heraus</span><kbd>← / →</kbd><span>Rotation manuell</span><kbd>M / N</kbd><span>Spiralversatz</span><kbd>0</kbd><span>Spiralversatz zurücksetzen</span><kbd>5 / 6</kbd><span>Scheren 1</span><kbd>7 / 8</kbd><span>Scheren 2</span>

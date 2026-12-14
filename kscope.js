@@ -150,6 +150,11 @@
     const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     if (adjust(key)) { e.preventDefault(); }
   });
+  // Touch-Tasten verwenden dieselbe Logik wie die Tastatursteuerung.
+  document.querySelectorAll('.touch-controls [data-key]').forEach(button => {
+    button.addEventListener('click', () => adjust(button.dataset.key));
+  });
+
   preset.addEventListener('change', () => loadImage(preset.value));
   upload.addEventListener('change', () => {
     const file = upload.files && upload.files[0];
