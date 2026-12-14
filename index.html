@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaleidoskop – HTML5</title>
+<style>
+:root{color-scheme:dark;--bg:#11151b;--panel:#1b222c;--line:#303b49;--muted:#aab6c5;--accent:#70d6c3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf2f7;font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}h1{font-size:20px;margin:0;font-weight:650}header p{margin:3px 0 0;color:var(--muted);font-size:13px}
+main{max-width:1500px;margin:auto;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.stage-wrap{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 12px 40px #0006;line-height:0}canvas{display:block;width:100%;height:auto;aspect-ratio:1;cursor:crosshair}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:15px}h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
+.field{display:grid;gap:6px}label{font-size:13px;color:#d9e2ec}select,input[type=file],button{font:inherit}select,input[type=file]{width:100%;background:#10161e;color:#edf2f7;border:1px solid var(--line);border-radius:7px;padding:9px}button{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#273342;color:#f5f8fb;cursor:pointer}button:hover{border-color:var(--accent)}button.primary{background:#185c55;border-color:#267d72}.button-row{display:flex;gap:8px;flex-wrap:wrap}.button-row button{flex:1}
+.status{color:var(--muted);font-size:12px}.keys{display:grid;grid-template-columns:38px 1fr;gap:5px 9px;font-size:12px;color:var(--muted)}kbd{display:inline-block;text-align:center;padding:2px 5px;background:#10161e;border:1px solid #3a4655;border-radius:4px;color:#edf2f7;font:11px ui-monospace,monospace}
+hr{width:100%;border:0;border-top:1px solid var(--line);margin:0}.hint{font-size:12px;color:var(--muted)}
+@media(max-width:900px){main{grid-template-columns:1fr;padding:12px}aside{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}header{padding:14px}}
+</style>
+</head>
+<body>
+<header><div><h1>Interaktives Kaleidoskop</h1><p>Die ursprüngliche AFLAX/Flash-Anwendung – neu umgesetzt mit HTML5 Canvas.</p></div><div class="status" id="status">Bild wird geladen …</div></header>
+<main>
+  <section class="stage-wrap" aria-label="Kaleidoskop"><canvas id="view" width="1400" height="1400" tabindex="0" aria-label="Interaktives Kaleidoskop"></canvas></section>
+  <aside>
+    <section class="field"><h2>Bildquelle</h2><label for="preset">Vorhandenes Bild</label><select id="preset"><option value="kscope1.jpg">kscope1.jpg</option><option value="kscope2.jpg">kscope2.jpg</option><option value="kscope3.jpg">kscope3.jpg</option></select><label for="upload">Eigenes Bild laden</label><input id="upload" type="file" accept="image/*"><p class="hint">Das Bild bleibt lokal in Deinem Browser.</p></section>
+    <hr>
+    <section><h2>Animation</h2><div class="button-row"><button id="pause" class="primary">Rotation anhalten</button><button id="reset">Zurücksetzen</button></div><p class="hint">Mausbewegung verändert den Bildausschnitt. Klicke ins Bild, damit die Tastatursteuerung aktiv ist.</p></section>
+    <hr>
+    <section><h2>Tastatursteuerung</h2><div class="keys">
+      <kbd>1</kbd><span>Rotation 1 ein/aus</span><kbd>2</kbd><span>Rotation 2 ein/aus</span><kbd>3</kbd><span>Rotation 3 ein/aus</span><kbd>4</kbd><span>Spiegelung ein/aus</span>
+      <kbd>+ / −</kbd><span>Mehr / weniger Segmente</span><kbd>Q / W</kbd><span>Geschwindigkeit Rotation 1</span><kbd>A / S</kbd><span>Geschwindigkeit Rotation 2</span><kbd>Y / X</kbd><span>Geschwindigkeit Rotation 3</span>
+      <kbd>E / D / C</kbd><span>Geschwindigkeit jeweiliger Rotation auf null</span><kbd>↑ / ↓</kbd><span>Zoom hinein / heraus</span><kbd>← / →</kbd><span>Rotation manuell</span><kbd>M / N</kbd><span>Spiralversatz</span><kbd>0</kbd><span>Spiralversatz zurücksetzen</span><kbd>5 / 6</kbd><span>Scheren 1</span><kbd>7 / 8</kbd><span>Scheren 2</span>
+    </div></section>
+    <hr>
+    <section><h2>Aktuelle Werte</h2><div class="status" id="values"></div></section>
+    <div class="button-row"><button id="save">Bild als PNG speichern</button></div>
+  </aside>
+</main>
+<script src="kscope.js"></script>
+</body>
+</html>
