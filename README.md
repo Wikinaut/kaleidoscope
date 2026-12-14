@@ -12,6 +12,7 @@ Tastatur:
 *  5/6 und 7/8 Scherung
 
 Hinweis:
+
 Die Portierung bildet die ursprüngliche AFLAX/Flash-Logik in Canvas nach. Unterschiede bei der Transformationsreihenfolge und Bitmap-Füllung zwischen Flash und Canvas können eine visuelle Feinabstimmung erforderlich machen.
 
 Die HTML5-Canvas-Version wurde mit Hilfe von ChatGPT am 14.12.2026 erstellt.
