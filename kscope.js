@@ -14,7 +14,7 @@
     Object.assign(state, {
       rotate1:true, rotate2:true, rotate3:true, flip:true,
       slices:6, angle:Math.PI/6, nudge:0.009,
-      rotspeed1:0.007, rotspeed2:-0.003, rotspeed3:-0.005,
+      rotspeed1:0.001, rotspeed2:-0.001, rotspeed3:-0.001,
       sclfact:0, rot:0, r:0, r2:0, sh1:0, sh2:0, scl:1,
       mouseX:SIZE/2, mouseY:SIZE/2, paused:false
     });
