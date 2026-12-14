@@ -14,7 +14,7 @@
     Object.assign(state, {
       rotate1:true, rotate2:true, rotate3:true, flip:true,
       slices:6, angle:Math.PI/6, nudge:0.009,
-      rotspeed1:0.001, rotspeed2:-0.001, rotspeed3:-0.001,
+      rotspeed1:0.0002, rotspeed2:-0.0002, rotspeed3:-0.0002,
       sclfact:0, rot:0, r:0, r2:0, sh1:0, sh2:0, scl:1,
       mouseX:SIZE/2, mouseY:SIZE/2, paused:false
     });
@@ -63,7 +63,7 @@
     m.rotateSelf(state.r2 * 180 / Math.PI);
     m.translateSelf(2 * state.mouseX / state.scl,
       2 * state.mouseY / state.scl + i * state.sclfact * 10);
-    m.rotateSelf(state.r * 180 / Math.PI);
+    m.rotateSelf(0.5 * state.r * 180 / Math.PI);
     m.scaleSelf(state.scl, state.scl);
     return m;
   }
