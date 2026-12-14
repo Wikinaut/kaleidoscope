@@ -29,8 +29,6 @@ hr{width:100%;border:0;border-top:1px solid var(--line);margin:0}.hint{font-size
 <main>
   <section class="stage-wrap" aria-label="Kaleidoskop"><canvas id="view" width="1400" height="1400" tabindex="0" aria-label="Interaktives Kaleidoskop"></canvas></section>
   <aside>
-    <section class="field"><h2>Bildquelle</h2><label for="preset">Vorhandenes Bild</label><select id="preset"><option value="kscope1.jpg">kscope1.jpg</option><option value="kscope2.jpg">kscope2.jpg</option><option value="kscope3.jpg">kscope3.jpg</option><option value="kscope4.jpg">kscope4.jpg</option></select><label for="upload">Eigenes Bild laden</label><input id="upload" type="file" accept="image/*"><p class="hint">Das Bild bleibt lokal in Deinem Browser.</p></section>
-    <hr>
     <section><h2>Animation</h2><div class="button-row"><button id="pause" class="primary">Rotation anhalten</button><button id="reset">Zurücksetzen</button></div><p class="hint">Mausbewegung verändert den Bildausschnitt. Klicke ins Bild, damit die Tastatursteuerung aktiv ist.</p></section>
     <hr>
     <section>
@@ -46,6 +44,8 @@ hr{width:100%;border:0;border-top:1px solid var(--line);margin:0}.hint{font-size
         <button type="button" data-key="7" title="Scherung 2 erhöhen">Scher 2 +</button><button type="button" data-key="8" title="Scherung 2 verringern">Scher 2 −</button>
       </div>
     </section>
+    <hr>
+    <section class="field"><h2>Bildquelle</h2><label for="preset">Vorhandenes Bild</label><select id="preset"><option value="kscope1.jpg">kscope1.jpg</option><option value="kscope2.jpg">kscope2.jpg</option><option value="kscope3.jpg">kscope3.jpg</option><option value="kscope4.jpg">kscope4.jpg</option></select><label for="upload">Eigenes Bild laden</label><input id="upload" type="file" accept="image/*"><p class="hint">Das Bild bleibt lokal in Deinem Browser.</p></section>
     <hr>
     <section class="keys-help"><h2>Tastatursteuerung</h2><div class="keys">
       <kbd>1</kbd><span>Rotation 1 ein/aus</span><kbd>2</kbd><span>Rotation 2 ein/aus</span><kbd>3</kbd><span>Rotation 3 ein/aus</span><kbd>4</kbd><span>Spiegelung ein/aus</span>
